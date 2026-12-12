@@ -1,0 +1,1 @@
+var e=new URL(`map-2x-BmU_e8nV.webp`,import.meta.url).href;export{e as default};
