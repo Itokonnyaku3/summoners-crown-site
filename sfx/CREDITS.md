@@ -1,19 +1,15 @@
 # 効果音の出典
 
-**ファイルの置き場（2026-12-02 Dai「WAVは64kで」）**：ゲームが読むのはこのフォルダの *.ogg（Opus 64kbps）。元の WAV と hurt.mp3 は content/audio-src/sfx/ に置いてある（ルサルカの歌の元の MP3 は content/audio-src/bgm/）。音を作り直したら、元のファイルから `ffmpeg -i 元.wav -c:a libopus -b:a 64k public/sfx/名前.ogg` で変換して置き換える。下の表のファイル名は元の WAV の名前。
+ゲーム用は Ogg Opus 64 kbps。元音源は content/audio-src/sfx/ の同名 WAV。変換は ffmpeg -i 元.wav -c:a libopus -b:a 64k 名前.ogg 。
 
-2026-11-29 の改訂で、以下の効果音を外部素材なしで合成した。
-WAV は 32 kHz・16-bit・モノラル。生成はリポジトリ直下で **python tools/sfx-gen/generate_mix.py**。
+## 2026-12-16 改訂
 
-| ファイル | 場面 | 音の設計 |
-| --- | --- | --- |
-| click.wav、select.wav、confirm.wav | 押す・選ぶ・決定 | 小さな木の打音。選択は軽い二打、決定は小さな余韻 |
-| cancel.wav、buzzer.wav、talk.wav | 戻る・押せない・会話送り | 革が戻る音、低い二打、紙を送る音 |
-| hit.wav、miss.wav、shoot.wav、down.wav | 命中・空振り・発射・倒れる | 金属と衝撃、風切り、弦のはじき、土への着地 |
-| summon.wav、unsummon.wav | 召喚・本へ戻る | 同じ三音が昇る／降りる。本が閉じる小さな打音 |
-| turn.wav、objective.wav | ターン開始・目標変更 | 太鼓と角笛、鐘の二音 |
-| victory.wav、defeat.wav | 勝利・敗北 | 上がる角笛と和音、沈む角笛と低い鐘 |
+- hit（味方の命中）は風切りと刃の響き、hurt（敵の命中）は低い衝撃を合成。旧 hurt.mp3 は使用していない。
+- summon（召喚）は合唱と共鳴、turn（ターン開始）は太鼓と金管、victory（勝利）は金管と弦、defeat（敗北）は低弦と鐘。オリジナル曲の演奏に S. Christian Collins 氏の [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) と TinySoundFont を使用。
+- confirm（決定）は木質の二打と短い余韻を合成。
 
-被弾時の hurt.mp3 は Dai が 2026-11-23 に選んだ効果音ラボ「軽いパンチ1」（battle/mp3/punch-light1.mp3）。効果音ラボの利用規約により商用利用無料・クレジット不要。[効果音ラボ](https://soundeffect-lab.info/)
+## 2026-11-29 制作分
 
-調伏・橋の爆発は src/app/sfx.ts で再生時に合成する。以前の素材の出典は Git 履歴と [旧発注・納品記録](../../docs/sound/order-20261122-sfx-gap/) に記録。
+click、select、cancel、buzzer、talk、miss、shoot、down、unsummon、objective は tools/sfx-gen/generate_mix.py による合成音。再生成時には上記の改訂分を上書きしないこと。
+
+調伏・橋の爆発は src/app/sfx.ts で再生時に合成する。
