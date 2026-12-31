@@ -1,0 +1,1 @@
+var e=new URL(`map-lite-BJ_WpSky.webp`,import.meta.url).href;export{e as default};

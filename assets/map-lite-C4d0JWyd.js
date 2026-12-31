@@ -1,0 +1,1 @@
+var e=new URL(`map-lite-COA1Zmi1.webp`,import.meta.url).href;export{e as default};

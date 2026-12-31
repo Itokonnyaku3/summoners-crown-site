@@ -1,0 +1,1 @@
+var e=new URL(`patch-crack-2--stHUS_O.png`,import.meta.url).href;export{e as default};

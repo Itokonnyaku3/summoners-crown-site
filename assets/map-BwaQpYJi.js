@@ -1,0 +1,1 @@
+var e=new URL(`map-CANv26_y.webp`,import.meta.url).href;export{e as default};

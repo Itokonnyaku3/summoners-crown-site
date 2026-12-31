@@ -1,0 +1,1 @@
+var e=new URL(`map-lite-CIolxNBk.webp`,import.meta.url).href;export{e as default};

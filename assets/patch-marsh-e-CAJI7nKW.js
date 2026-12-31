@@ -1,0 +1,1 @@
+var e=new URL(`patch-marsh-e-B320owpF.webp`,import.meta.url).href;export{e as default};
